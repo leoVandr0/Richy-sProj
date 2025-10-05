@@ -1,0 +1,186 @@
+.currency-strength-meter {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-controls {
+  padding: 1rem 1rem 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-color);
+}
+
+.legend-color {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.table-container {
+  flex: 1;
+  padding: 0 0.5rem 0.5rem;
+  overflow: hidden;
+}
+
+/* Tabulator overrides */
+.currency-table {
+  border: none;
+  font-size: 0.875rem;
+  height: 100%;
+}
+
+.currency-table .tabulator-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--text-color);
+}
+
+.currency-table .tabulator-header .tabulator-col {
+  background-color: #f8f9fa;
+  border: none;
+  padding: 0.75rem 0.5rem;
+}
+
+.currency-table .tabulator-header .tabulator-col .tabulator-col-title {
+  text-align: left;
+}
+
+.currency-table .tabulator-row {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+.currency-table .tabulator-row.tabulator-row-even {
+  background-color: #fafafa;
+}
+
+.currency-table .tabulator-row:hover {
+  background-color: #f5f7fa;
+}
+
+.currency-table .tabulator-cell {
+  padding: 0.75rem 0.5rem;
+  border: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Strength bar styles */
+.strength-bar {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  transition: width 0.5s ease-in-out;
+}
+
+.strength-value {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Pagination styles */
+.currency-table .tabulator-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: #f8f9fa;
+  padding: 0.5rem;
+}
+
+.currency-table .tabulator-paginator {
+  justify-content: flex-end;
+}
+
+.currency-table .tabulator-page {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin: 0 2px;
+  min-width: 30px;
+  height: 30px;
+  line-height: 28px;
+  text-align: center;
+  color: var(--text-color);
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.currency-table .tabulator-page.active {
+  background-color: var(--secondary-color);
+  color: white;
+  border-color: var(--secondary-color);
+}
+
+.currency-table .tabulator-page:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .table-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .legend {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .currency-table .tabulator-header .tabulator-col,
+  .currency-table .tabulator-cell {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+/* Loading and error states */
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.error {
+  color: var(--danger-color);
+}

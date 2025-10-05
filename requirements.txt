@@ -1,0 +1,24 @@
+# Core
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-dotenv==1.0.0
+pydantic==2.4.2
+
+# Data & API Clients
+requests==2.31.0
+python-dateutil==2.8.2
+pandas==2.0.3  # Using an older version with pre-built wheels
+numpy==1.24.3  # Using an older version with pre-built wheels
+
+# News API
+newsapi-python==0.2.7
+
+# Alpha Vantage
+alpha_vantage==2.3.1
+
+# Async
+httpx==0.25.0
+# Utilities
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
